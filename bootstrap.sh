@@ -16,6 +16,8 @@ REPOS=(
 )
 
 for r in "${REPOS[@]}"; do
+  echo "Upadating repo $r..."
+  echo "--------------------------------------------------------------"
   if [ ! -d "$r/.git" ]; then
     echo "Cloning $r..."
     git clone "https://github.com/$ORG/$r.git"
@@ -43,4 +45,5 @@ for r in "${REPOS[@]}"; do
   fi
 done
 
+echo "=============================================================="
 echo "Workspace ready."
